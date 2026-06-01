@@ -48,7 +48,9 @@ async function run() {
     });
 
     app.get('/doctor-appointments/:id', async (req, res) => {
-        const id = req.params; 
+        const id = req.params;
+        // const {id} = req.params; // this is also same as above line
+        // console.log(id);
         const doctors = await doctorCollection.findOne({ _id: new ObjectId(id) });
         
         res.json(doctors); 
@@ -56,7 +58,9 @@ async function run() {
 
     app.get('/booking/:userEmail', async (req, res) => {
         const userEmailData = req.params.userEmail;
+        // console.log(userEmailData);
         const bookings = await bookingsCollection.find({ userEmail: userEmailData }).toArray();
+
         res.json(bookings); // Send the list of bookings as a JSON response
     });
 
@@ -66,6 +70,18 @@ async function run() {
         const result = await bookingsCollection.updateOne(
             { _id: new ObjectId(id) },
             { $set: updateData }
+        );
+        
+        // console.log(updateData);
+        res.json(result); // Send the result of the update back to the client
+    });
+    app.patch('/doctor-appointments/:id', async (req, res) => {
+        const {id} = req.params; // Get the booking ID from the URL parameters
+        // console.log(id);
+        const updateRating = req.body; // Extract ID and update data from request body
+        const result = await doctorCollection.updateOne(
+            { id: id },
+            { $set: updateRating }
         );
         
         // console.log(updateData);
