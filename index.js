@@ -78,7 +78,7 @@ async function run() {
         const doctorCollection = db.collection("doctor_appointments");
         const bookingsCollection = db.collection("bookings");
 
-        app.get('/doctor-appointments', verifyToken, async (req, res) => {
+        app.get('/doctor-appointments', async (req, res) => {
             const doctors = await doctorCollection.find().toArray();
             res.json(doctors);
         });
@@ -124,13 +124,13 @@ async function run() {
             res.json(result); // Send the result of the update back to the client
         });
 
-        app.delete('/booking/:id', async (req, res) => {
+        app.delete('/booking/:id', verifyToken, async (req, res) => {
             const id = req.params; // Get the booking ID from the URL parameters
             const result = await bookingsCollection.deleteOne({ _id: new ObjectId(id) });
             res.json(result); // Send the result of the deletion back to the client
         });
 
-        app.post('/booking', async (req, res) => {
+        app.post('/booking', verifyToken, async (req, res) => {
             const bookingData = req.body; // Assuming the booking data is sent in the request body
             const result = await bookingsCollection.insertOne(bookingData);
             res.json(result); // Send the result of the insertion back to the client
