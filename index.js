@@ -100,7 +100,7 @@ async function run() {
             res.json(bookings); // Send the list of bookings as a JSON response
         });
 
-        app.patch('/booking/:id', async (req, res) => {
+        app.patch('/booking/:id', verifyToken, async (req, res) => {
             const id = req.params; // Get the booking ID from the URL parameters
             const updateData = req.body; // Extract ID and update data from request body
             const result = await bookingsCollection.updateOne(
@@ -111,7 +111,7 @@ async function run() {
             // console.log(updateData);
             res.json(result); // Send the result of the update back to the client
         });
-        app.patch('/doctor-appointments/:id', async (req, res) => {
+        app.patch('/doctor-appointments/:id', verifyToken, async (req, res) => {
             const { id } = req.params; // Get the booking ID from the URL parameters
             // console.log(id);
             const updateRating = req.body; // Extract ID and update data from request body
